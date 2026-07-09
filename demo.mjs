@@ -9,10 +9,11 @@
 // targeted, not a wipe. Every cryptographic operation runs client-side; the endpoint only ever
 // holds ciphertext.
 //
-// Go live (paid membership, no free tier) against the hosted, blind endpoint:
+// Go live — start free (no card) or with a paid Pro membership — against the hosted, blind endpoint:
 //   export SAIHM_ENDPOINT_URL=https://saihm.coti.global/mcp
-//   export SAIHM_AUTH_HEADER="Bearer <your-onboard-JWT>"
 //   export SAIHM_MASTER_SECRET_HEX=<at least 64 hex chars, generated and held only by you>
+//   export SAIHM_TIER=FREE   # free tier — run `npx -y @saihm/mcp-server-pro free-join` once first
+//   # …or a paid Pro membership instead:  export SAIHM_AUTH_HEADER="Bearer <your-onboard-JWT>"
 // Your master secret never leaves your machine; the endpoint only ever sees ciphertext.
 
 import { randomBytes } from 'node:crypto';
@@ -104,11 +105,17 @@ async function main() {
     console.log(endpoint === 'local blind sandbox'
       ? 'Cryptographic erasure, proven offline: wrapped key destroyed, zero copies survive, receipt verifies.'
       : 'Cryptographic erasure: the endpoint attests the wrapped key was destroyed, the client confirms zero readable copies, and the receipt verifies.');
-    console.log('Go live (paid): https://saihm.coti.global/join');
+    console.log('Try it live free: npx -y @saihm/mcp-server-pro free-join, then SAIHM_ENDPOINT_URL + SAIHM_TIER=FREE (see README) — or go Pro: https://saihm.coti.global/join');
     rule();
   } finally {
     await close();
   }
 }
 
-main().catch((e) => { console.error('demo failed:', e?.message ?? e); process.exit(1); });
+main().catch((e) => {
+  const m = e?.message ?? String(e);
+  console.error('demo failed:', m);
+  if (process.env.SAIHM_TIER === 'FREE' && !process.env.SAIHM_AUTH_HEADER && /401|unauthorized|entitl/i.test(m))
+    console.error('hint: run `npx -y @saihm/mcp-server-pro free-join` once first to activate the free tier (a one-time GitHub check, no card).');
+  process.exit(1);
+});
