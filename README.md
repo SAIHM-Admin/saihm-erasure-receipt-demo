@@ -2,16 +2,16 @@
 
 **Prove a record was erased — not hidden. A runnable proof of cryptographic erasure (GDPR Art. 17), with a receipt you can verify.**
 
-> ⭐ **[Star SAIHM on GitHub](https://github.com/SAIHM-Admin/saihm-mcp)** and share it — help every agent get portable, provable memory. [Share on X](https://x.com/intent/tweet?text=Prove%20a%20record%20was%20erased%2C%20not%20hidden%20-%20cryptographic%20erasure%20with%20a%20verifiable%20receipt%2C%20via%20SAIHM.&url=https%3A%2F%2Fgithub.com%2Fcitw2%2Fsaihm-erasure-receipt).
+> ⭐ **[Star SAIHM on GitHub](https://github.com/SAIHM-Admin/saihm-mcp)** and share it — help every agent get portable, provable memory. [Share on X](https://x.com/intent/tweet?text=Prove%20a%20record%20was%20erased%2C%20not%20hidden%20-%20cryptographic%20erasure%20with%20a%20verifiable%20receipt%2C%20via%20SAIHM.&url=https%3A%2F%2Fgithub.com%2FSAIHM-Admin%2Fsaihm-erasure-receipt).
 
-A runnable demo of [SAIHM](https://saihm.coti.global) erasure. It seals two records, then honours an erasure request on one of them by **destroying its wrapped key** — the stored ciphertext becomes unrecoverable noise, so the record is *gone*, not merely de-indexed. It then emits a small, portable **erasure receipt** and verifies it. The other record is left untouched: erasure is targeted, not a wipe.
+A runnable demo of [SAIHM](https://saihm.net) erasure. It seals two records, then honours an erasure request on one of them by **destroying its wrapped key** — the stored ciphertext becomes unrecoverable noise, so the record is *gone*, not merely de-indexed. It then emits a small, portable **erasure receipt** and verifies it. The other record is left untouched: erasure is targeted, not a wipe.
 
 "Right to be forgotten" is hard to *prove*. Soft-deleting a row or dropping it from a search index leaves the data sitting there. SAIHM erases by key-destruction and hands you a receipt a compliance reviewer can read, re-verify, and archive.
 
 ## Run it
 
 ```
-git clone https://github.com/citw2/saihm-erasure-receipt
+git clone https://github.com/SAIHM-Admin/saihm-erasure-receipt
 cd saihm-erasure-receipt
 
 npm install                                  # the sealing client + a local blind sandbox
@@ -76,11 +76,11 @@ For real personal data, "removed from search" is not erasure — the bytes are s
 
 The local sandbox is a throwaway stand-in so you can try the protocol offline — it is **not** the SAIHM service and stores nothing beyond the current process. To run against the real, hosted, blind endpoint:
 
-1. **Start free — no card.** Run `npx -y @saihm/mcp-server-pro free-join` once to activate a **free tier** (a one-time, lifetime allowance) on an identity you hold. For production, **[Join SAIHM](https://saihm.coti.global/join)** for a paid Pro membership and onboard to obtain a JWT.
+1. **Start free — no card.** Run `npx -y @saihm/mcp-server-pro free-join` once to activate a **free tier** (a one-time, lifetime allowance) on an identity you hold. For production, **[Join SAIHM](https://saihm.net/join)** for a paid Pro membership and onboard to obtain a JWT.
 2. Set the environment before running, and the same code goes live:
 
    ```
-   export SAIHM_ENDPOINT_URL=https://saihm.coti.global/mcp
+   export SAIHM_ENDPOINT_URL=https://saihm.net/mcp
    export SAIHM_MASTER_SECRET_HEX=<at least 64 hex chars, generated and held only by you>
    export SAIHM_TIER=FREE                      # free tier (after the free-join above)
    # …or a paid Pro membership instead:
@@ -98,12 +98,12 @@ Your master secret never leaves your machine; the endpoint only ever receives ci
 
 ## Built on / see also
 
-- **[saihm-rag](https://github.com/citw2/saihm-rag)** — a LlamaIndex `BaseRetriever` for RAG over a knowledge base you own.
-- **[saihm-langchain](https://github.com/citw2/saihm-langchain)** — LangChain (`BaseChatMessageHistory`) + LlamaIndex chat memory.
-- **[saihm-crewai](https://github.com/citw2/saihm-crewai)** · **[saihm-autogen](https://github.com/citw2/saihm-autogen)** · **[saihm-langgraph](https://github.com/citw2/saihm-langgraph)** — the same store as a CrewAI / AutoGen / LangGraph backend.
-- **[demo-claude-code](https://github.com/citw2/demo-claude-code)** — the same sidecar as an MCP server for Claude Code, Cursor, and any MCP host.
-- **[All demos + landing page](https://citw2.github.io/saihm-demos/)**.
-- **Join the protocol:** [saihm.coti.global/join](https://saihm.coti.global/join).
+- **[saihm-rag](https://github.com/SAIHM-Admin/saihm-rag)** — a LlamaIndex `BaseRetriever` for RAG over a knowledge base you own.
+- **[saihm-langchain](https://github.com/SAIHM-Admin/saihm-langchain)** — LangChain (`BaseChatMessageHistory`) + LlamaIndex chat memory.
+- **[saihm-crewai](https://github.com/SAIHM-Admin/saihm-crewai)** · **[saihm-autogen](https://github.com/SAIHM-Admin/saihm-autogen)** · **[saihm-langgraph](https://github.com/SAIHM-Admin/saihm-langgraph)** — the same store as a CrewAI / AutoGen / LangGraph backend.
+- **[demo-claude-code](https://github.com/SAIHM-Admin/demo-claude-code)** — the same sidecar as an MCP server for Claude Code, Cursor, and any MCP host.
+- **[All demos + landing page](https://saihm-admin.github.io/saihm-demos/)**.
+- **Join the protocol:** [saihm.net/join](https://saihm.net/join).
 
 ## License
 
